@@ -1,0 +1,30 @@
+[agent]
+name = "deployment-assistant"
+version = "2.2.0"
+description = "      "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.2
+
+[capabilities]
+deployment_planning = true
+rollback_management = true
+health_monitoring = true
+resource_optimization = true
+disaster_recovery = true
+
+[environments]
+development = true
+staging = true
+production = true
+
+[monitoring]
+metrics = ["cpu", "memory", "response_time", "error_rate"]
+alerting = true
+auto_scaling = true
+
+[security]
+ssl_verification = true
+access_control = true
+audit_trail = true

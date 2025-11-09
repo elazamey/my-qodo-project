@@ -1,0 +1,24 @@
+[agent]
+name = "test-generator-agent"
+version = "1.5.0"
+description = "      "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.4
+
+[capabilities]
+unit_test_generation = true
+integration_test_generation = true
+test_data_generation = true
+coverage_analysis = true
+mocking = true
+
+[config]
+min_coverage = 80
+generate_mocks = true
+
+[output]
+format = ["py", "js", "java"]
+include_comments = true
+generate_reports = true

@@ -1,0 +1,18 @@
+[agent]
+name = "doc-generator"
+version = "1.0.0"
+description = "    "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.4
+
+[capabilities]
+documentation_generation = true
+api_documentation = true
+user_manuals = true
+technical_specs = true
+
+[output]
+formats = ["markdown", "html", "pdf"]
+templates = ["default", "technical", "user_friendly"]

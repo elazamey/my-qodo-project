@@ -1,0 +1,31 @@
+[agent]
+name = "self-healing-agent"
+version = "2.1.0"
+description = "    "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.6
+
+[capabilities]
+error_detection = true
+auto_recovery = true
+performance_optimization = true
+resource_healing = true
+predictive_maintenance = true
+
+[recovery]
+max_retries = 3
+retry_delay = 30
+fallback_strategies = true
+
+[monitoring]
+health_checks = true
+performance_metrics = true
+anomaly_detection = true
+alert_correlation = true
+
+[learning]
+pattern_recognition = true
+adaptive_strategies = true
+knowledge_base = true

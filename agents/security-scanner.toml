@@ -1,0 +1,20 @@
+[agent]
+name = "security-scanner"
+version = "1.0.0"
+description = "    "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.3
+
+[capabilities]
+vulnerability_scanning = true
+code_analysis = true
+dependency_checking = true
+compliance_validation = true
+
+[security]
+owasp_checks = true
+cwe_checks = true
+sast_enabled = true
+dast_enabled = true

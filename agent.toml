@@ -1,0 +1,124 @@
+# ======================================
+# 🧠 منظومة الوكلاء الذكيين المتقدمة (Advanced Unified Agent System)
+# الإصدار: 3.1
+# ======================================
+
+version = "3.1"
+model = "gemini-2.5-pro"
+
+imports = [
+    "agents/code-review.toml",
+    "agents/test-generator.toml",
+    "agents/deployment-assistant.toml",
+    "agents/ai-documenter.toml",
+    "agents/self-healing.toml"
+]
+
+# ======================================
+# ⚙️ النظام العام
+# ======================================
+
+[system]
+log_level = "debug"
+max_concurrent_agents = 10
+memory_path = "./data/global_memory.db"
+auto_restart_failed_agents = true
+language = "ar"
+environment = "production"
+retry_delay_seconds = 5
+enable_metrics = true
+metrics_endpoint = "http://127.0.0.1:9200/metrics"
+timezone = "Africa/Cairo"
+distributed_mode = true
+node_role = "master"
+cluster_nodes = ["127.0.0.1:9100", "127.0.0.1:9101"]
+use_gpu_acceleration = true
+graceful_shutdown_timeout = 15
+
+# ======================================
+# 🤖 إعداد واجهة النموذج (Model API)
+# ======================================
+
+[model_api]
+provider = "google"
+base_url = "https://generativelanguage.googleapis.com/v1beta"
+api_key_path = "C:\\Users\\%USERNAME%\\.qodo\\config.json"
+timeout = 45
+max_retries = 6
+use_streaming = true
+parallel_requests = 4
+fallback_model = "gemini-1.5-flash"
+cache_responses = true
+token_bucket_limit = 100
+rate_limit_per_minute = 60
+
+# ======================================
+# 🔐 الأمان
+# ======================================
+
+[security]
+use_encryption = true
+encryption_algorithm = "AES-256-GCM"
+key_vault_path = "C:\\Users\\%USERNAME%\\.qodo\\vault.json"
+token_refresh_interval = 3600
+require_signature = true
+block_unverified_plugins = true
+audit_logs = "./logs/audit.log"
+enable_sandbox = true
+isolation_mode = "container"
+allow_local_tokens = false
+intrusion_detection = true
+
+# ======================================
+# 🌐 التواصل بين الوكلاء
+# ======================================
+
+[communication]
+enabled = true
+method = "websocket"
+broker_url = "ws://127.0.0.1:9000"
+heartbeat_interval = 8
+reconnect_on_fail = true
+allow_remote_nodes = true
+cluster_sync_interval = 45
+compression = "lz4"
+encryption = true
+auth_required = true
+
+# ======================================
+# 🧩 إدارة الموارد
+# ======================================
+
+[resources]
+cpu_limit_percent = 85
+memory_limit_mb = 4096
+auto_scale_agents = true
+scale_check_interval = 90
+max_spawn_per_node = 3
+gpu_support = true
+dynamic_load_balancing = true
+adaptive_throttling = true
+
+# ======================================
+# ⏱️ الجدولة الذكية
+# ======================================
+
+[scheduler]
+enabled = true
+interval_minutes = 10
+auto_run_agents = ["code-review", "test-generator", "ai-documenter"]
+max_parallel_jobs = 5
+smart_prioritization = true
+pause_during_high_load = true
+predictive_scheduling = true
+
+# ======================================
+# 📢 الإشعارات
+# ======================================
+
+[notifications]
+enabled = true
+methods = ["webhook", "telegram", "email"]
+endpoint = "https://hooks.yourserver.com/agent-events"
+on_fail = true
+on_success = true

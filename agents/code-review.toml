@@ -1,0 +1,30 @@
+[agent]
+name = "code-review-agent"
+version = "2.0.0"
+description = "       "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.3
+
+[capabilities]
+static_analysis = true
+security_scan = true
+performance_check = true
+best_practices = true
+complexity_analysis = true
+
+[rules]
+languages = ["python", "javascript", "java", "go", "rust"]
+max_file_size_mb = 10
+timeout_seconds = 120
+
+[security]
+cwe_check = true
+owasp_check = true
+sast_enabled = true
+
+[reports]
+format = ["html", "json", "markdown"]
+generate_suggestions = true
+risk_assessment = true

@@ -1,0 +1,25 @@
+[agent]
+name = "ai-documenter"
+version = "1.8.0"
+description = "     "
+
+[model]
+model_name = "gemini-2.5-pro"
+temperature = 0.5
+
+[capabilities]
+code_documentation = true
+api_documentation = true
+architecture_diagrams = true
+tutorial_generation = true
+multi_language_support = true
+
+[languages]
+supported = ["python", "javascript", "java", "go", "rust", "php"]
+documentation_formats = ["markdown", "html", "pdf", "openapi"]
+
+[features]
+auto_update = true
+version_tracking = true
+translation_support = true
+search_indexing = true
